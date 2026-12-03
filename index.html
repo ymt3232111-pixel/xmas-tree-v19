@@ -94,7 +94,40 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 .letter-intro.opening .letter-paper{transform:translateY(-52%)}
 .letter-intro.opening .letter-seal{opacity:0;transform:translate(-50%,-50%) scale(.65)}
 .letter-intro.dismissed{opacity:0;visibility:hidden;pointer-events:none}
-@media(max-width:600px){.letter-wrap{width:min(340px,88vw)}.letter-kicker{margin-bottom:21px}}
+.letter-envelope{transition:opacity .55s ease,transform .65s ease}
+.letter-intro.opening .letter-envelope{opacity:0;transform:translateY(-34px) scale(.92);pointer-events:none}
+.letter-hint{transition:opacity .3s ease}
+.letter-intro.opening .letter-hint{opacity:0}
+.letter-intro.show-letter .letter-wrap{width:min(560px,92vw)}
+.letter-content{display:none;width:100%;max-height:min(84vh,820px);overflow:auto;margin:0 auto;padding:clamp(22px,4vw,38px);border:1px solid rgba(242,205,130,.72);border-radius:10px;background:linear-gradient(145deg,#fff9ed,#eadcc4);color:#492331;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.55);opacity:0;transform:translateY(22px) scale(.97)}
+.letter-intro.show-letter .letter-content{display:block;animation:letterCardIn .75s cubic-bezier(.2,.75,.2,1) forwards}
+@keyframes letterCardIn{to{opacity:1;transform:translateY(0) scale(1)}}
+.letter-content .letter-kicker{margin:0 0 8px;color:#9a744d;font-size:10px}
+.letter-content h2{margin:0;color:#8b2639;font:400 clamp(42px,8vw,62px)/1.05 'Great Vibes',cursive}
+.letter-greeting{max-width:34em;margin:14px auto 18px;font:500 15px/1.9 'Noto Sans TC',sans-serif;color:#634b42}
+.letter-divider{width:64px;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,#b58a55,transparent)}
+.letter-content h3{margin:0 0 6px;color:#8b2639;font:700 17px 'Quicksand','Noto Sans TC',sans-serif}
+.letter-lead{margin:0 0 13px;font:500 13px/1.7 'Noto Sans TC',sans-serif;color:#70594c}
+.letter-guide{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.letter-guide div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 5px;border:1px solid rgba(139,38,57,.16);border-radius:8px;background:rgba(255,255,255,.48)}
+.letter-guide b{font-size:27px;line-height:1.2}
+.letter-guide span{font:500 11px/1.5 'Noto Sans TC',sans-serif;color:#60483e}
+.letter-tip,.letter-foot{font:500 11px/1.7 'Noto Sans TC',sans-serif;color:#866f60}
+.letter-tip{margin:14px auto 16px}
+.letter-start{padding:12px 24px;border:1px solid #9b6c3b;border-radius:999px;background:linear-gradient(135deg,#a82d43,#6f172a);color:#fff6e7;font:700 14px 'Noto Sans TC',sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(105,25,42,.2)}
+.letter-start span{padding-left:8px;color:#ffe6a8}
+.letter-foot{margin:11px 0 0}
+#startBox{display:none}
+@media(max-width:600px){
+ .letter-wrap{width:min(340px,92vw)}.letter-kicker{margin-bottom:17px}
+ .letter-content{max-height:88vh;padding:22px 16px}
+ .letter-greeting{font-size:13px;line-height:1.8;margin:10px auto 13px}
+ .letter-guide{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .letter-guide div{flex-direction:row;justify-content:flex-start;text-align:left;padding:8px 10px}
+ .letter-guide b{width:34px;flex:0 0 34px;font-size:25px}
+ .letter-guide span{font-size:11px}
+ .letter-tip{margin:11px auto 13px}
+}
 
 </style>
 </head>
@@ -109,7 +142,25 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
       <span class="letter-flap"></span><span class="letter-pocket"></span>
       <span class="letter-seal" aria-hidden="true">✦</span>
     </button>
-    <p class="letter-hint">Tap to open your Christmas letter</p>
+    <p class="letter-hint" id="letterHint">Tap to open your Christmas letter</p>
+    <section class="letter-content" id="letterContent" aria-live="polite">
+      <p class="letter-kicker">A Christmas wish for you</p>
+      <h2>Merry Christmas</h2>
+      <p class="letter-greeting">願這個冬天，為你帶來溫暖、平安，還有值得珍藏的小小奇蹟。願新的一年，所有期待都慢慢發光。</p>
+      <div class="letter-divider"></div>
+      <h3>How to play</h3>
+      <p class="letter-lead">允許使用鏡頭後，跟著手勢一步步點亮你的聖誕樹：</p>
+      <div class="letter-guide">
+        <div><b>✊</b><span>握拳・長出樹幹</span></div>
+        <div><b>🖐</b><span>張開手掌・長出枝葉</span></div>
+        <div><b>☝️</b><span>比出食指・點亮燈串</span></div>
+        <div><b>✌️</b><span>比 YA・掛上裝飾</span></div>
+        <div><b>👋</b><span>揮揮手・召喚星星與飄雪</span></div>
+      </div>
+      <p class="letter-tip">每個手勢停留約 0.4 秒即可觸發。也可以使用畫面上的按鈕切換音樂與鏡頭預覽。</p>
+      <button class="letter-start" id="letterStart" type="button">開始點亮聖誕樹 <span>✦</span></button>
+      <p class="letter-foot">鏡頭僅用於即時辨識手勢，影像不會被錄製。</p>
+    </section>
   </div>
 </div>
 
@@ -835,15 +886,29 @@ function loop(){const now=performance.now();
 (()=>{
  const intro=document.getElementById('letterIntro');
  const envelope=document.getElementById('letterEnvelope');
- if(!intro||!envelope)return;
- let opened=false;
+ const hint=document.getElementById('letterHint');
+ const content=document.getElementById('letterContent');
+ const enter=document.getElementById('letterStart');
+ const startBtn=document.getElementById('startBtn');
+ if(!intro||!envelope||!content||!enter)return;
+ let opened=false,entered=false;
  envelope.addEventListener('click',()=>{
   if(opened)return;opened=true;
   intro.classList.add('opening');
+  if(hint)hint.textContent='Your Christmas wish is waiting…';
   window.setTimeout(()=>{
-   intro.classList.add('dismissed');
-   window.setTimeout(()=>intro.remove(),950);
-  },1050);
+   intro.classList.add('show-letter');
+   if(hint)hint.setAttribute('aria-hidden','true');
+  },850);
+ });
+ enter.addEventListener('click',()=>{
+  if(entered)return;entered=true;
+  intro.classList.add('dismissed');
+  window.setTimeout(()=>{
+   intro.remove();
+   // Reuse the original camera/gesture startup so the tree experience remains unchanged.
+   startBtn?.click();
+  },650);
  });
 })();
 </script>
