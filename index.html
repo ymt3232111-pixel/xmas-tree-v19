@@ -105,15 +105,15 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 @keyframes letterCardIn{to{opacity:1;transform:translateY(0) scale(1)}}
 .letter-content .letter-kicker{margin:0 0 8px;color:#9a744d;font-size:10px}
 .letter-content h2{margin:0;color:#8b2639;font:400 clamp(42px,8vw,62px)/1.05 'Great Vibes',cursive}
-.letter-greeting{max-width:34em;margin:14px auto 18px;font:500 15px/1.9 'Noto Sans TC',sans-serif;color:#634b42}
+.letter-greeting{max-width:34em;margin:14px auto 18px;font:600 16px/1.8 'Quicksand',sans-serif;color:#634b42}
 .letter-divider{width:64px;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,#b58a55,transparent)}
 .letter-content h3{margin:0 0 6px;color:#8b2639;font:700 17px 'Quicksand','Noto Sans TC',sans-serif}
-.letter-lead{margin:0 0 13px;font:500 13px/1.7 'Noto Sans TC',sans-serif;color:#70594c}
+.letter-lead{margin:0 0 13px;font:600 13px/1.7 'Quicksand',sans-serif;color:#70594c}
 .letter-guide{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .letter-guide div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 5px;border:1px solid rgba(139,38,57,.16);border-radius:8px;background:rgba(255,255,255,.48)}
 .letter-guide b{font-size:27px;line-height:1.2}
-.letter-guide span{font:500 11px/1.5 'Noto Sans TC',sans-serif;color:#60483e}
-.letter-tip,.letter-foot{font:500 11px/1.7 'Noto Sans TC',sans-serif;color:#866f60}
+.letter-guide span{font:700 12px/1.5 'Quicksand',sans-serif;color:#60483e}
+.letter-tip,.letter-foot{font:600 11px/1.7 'Quicksand',sans-serif;color:#866f60}
 .letter-tip{margin:14px auto 16px}
 .letter-start{padding:12px 24px;border:1px solid #9b6c3b;border-radius:999px;background:linear-gradient(135deg,#a82d43,#6f172a);color:#fff6e7;font:700 14px 'Noto Sans TC',sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(105,25,42,.2)}
 .letter-start span{padding-left:8px;color:#ffe6a8}
@@ -139,28 +139,28 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
     <p class="letter-kicker">A little something for you</p>
     <button class="letter-envelope" id="letterEnvelope" type="button" aria-label="Open your Christmas letter">
       <span class="letter-back"></span>
-      <span class="letter-paper"><small>Season's greetings</small><strong>Merry Christmas</strong><small>Wishing you warmth & wonder</small></span>
+      <span class="letter-paper"><small>Season's greetings</small><strong>Happy Christmas</strong><small>Wish you all the best</small></span>
       <span class="letter-flap"></span><span class="letter-pocket"></span>
       <span class="letter-seal" aria-hidden="true">✦</span>
     </button>
     <p class="letter-hint" id="letterHint">Tap to open your Christmas letter</p>
     <section class="letter-content" id="letterContent" aria-live="polite">
-      <p class="letter-kicker">A Christmas wish for you</p>
-      <h2>Merry Christmas</h2>
-      <p class="letter-greeting">願這個冬天，為你帶來溫暖、平安，還有值得珍藏的小小奇蹟。願新的一年，所有期待都慢慢發光。</p>
+      <p class="letter-kicker">A little Christmas wish</p>
+      <h2>Happy Christmas</h2>
+      <p class="letter-greeting">Wish you all the best.</p>
       <div class="letter-divider"></div>
-      <h3>How to play</h3>
-      <p class="letter-lead">允許使用鏡頭後，跟著手勢一步步點亮你的聖誕樹：</p>
+      <h3>Build Your Christmas Tree</h3>
+      <p class="letter-lead">Build a Christmas tree with your hands. Make each gesture in front of the camera and watch the tree grow.</p>
       <div class="letter-guide">
-        <div><b>✊</b><span>握拳・長出樹幹</span></div>
-        <div><b>🖐</b><span>張開手掌・長出枝葉</span></div>
-        <div><b>☝️</b><span>比出食指・點亮燈串</span></div>
-        <div><b>✌️</b><span>比 YA・掛上裝飾</span></div>
-        <div><b>👋</b><span>揮揮手・召喚星星與飄雪</span></div>
+        <div><b>✊</b><span>Trunk</span></div>
+        <div><b>🖐</b><span>Branches</span></div>
+        <div><b>☝️</b><span>Lights</span></div>
+        <div><b>✌️</b><span>Ornaments</span></div>
+        <div><b>👋</b><span>Star &amp; snow</span></div>
       </div>
-      <p class="letter-tip">每個手勢停留約 0.4 秒即可觸發。也可以使用畫面上的按鈕切換音樂與鏡頭預覽。</p>
-      <button class="letter-start" id="letterStart" type="button">開始點亮聖誕樹 <span>✦</span></button>
-      <p class="letter-foot">鏡頭僅用於即時辨識手勢，影像不會被錄製。</p>
+      <p class="letter-tip">Follow the gestures in order, one stage at a time. You can also use the on-screen controls to replay the tree, toggle the music or show your camera preview.</p>
+      <button class="letter-start" id="letterStart" type="button">Start · turn on camera <span>✦</span></button>
+      <p class="letter-foot">Turn your sound on for Silent Night 🎵 Your camera stays on your device and nothing is recorded.</p>
     </section>
   </div>
 </div>
