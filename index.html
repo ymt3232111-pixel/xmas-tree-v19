@@ -127,6 +127,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
  .letter-guide span{font-size:11px}
 }
 
+.wish-card-backdrop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;background:rgba(3,6,25,.72);backdrop-filter:blur(8px);opacity:0;transition:opacity .45s ease}.wish-card-backdrop[hidden]{display:none}.wish-card-backdrop.visible{opacity:1}.wish-card{position:relative;width:min(450px,92vw);max-height:88vh;overflow:auto;padding:10px;border:1px solid rgba(242,205,130,.8);border-radius:15px;background:linear-gradient(145deg,#fff8e9,#e8d8ba);color:#492331;box-shadow:0 30px 100px rgba(0,0,0,.62),0 0 38px rgba(255,207,107,.13);transform:translateY(18px) scale(.97);transition:transform .5s cubic-bezier(.2,.75,.2,1)}.wish-card-backdrop.visible .wish-card{transform:translateY(0) scale(1)}.wish-card-inner{position:relative;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:42px 28px 24px;border:1px solid rgba(157,100,47,.35);border-radius:9px;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.82),transparent 58%),linear-gradient(150deg,#fffaf0,#f0e3cb);text-align:center;overflow:hidden}.wish-card-inner:before,.wish-card-inner:after{content:"✦";position:absolute;color:rgba(157,100,47,.32);font-size:20px}.wish-card-inner:before{top:18px;left:20px}.wish-card-inner:after{right:20px;bottom:18px}.wish-card-close{position:absolute;z-index:2;top:18px;right:18px;width:38px;height:38px;border:1px solid rgba(139,38,57,.22);border-radius:50%;background:rgba(255,255,255,.7);color:#7d1b2e;font:26px/1 Georgia,serif;cursor:pointer}.wish-card-close:focus-visible{outline:3px solid #b58a55;outline-offset:3px}.wish-card-spark{color:#b58a55;font:25px Georgia,serif;text-shadow:0 0 14px rgba(232,189,98,.5)}.wish-card-kicker{margin:9px 0 18px;color:#9a744d;font:600 10px/1.5 Quicksand,sans-serif;letter-spacing:.28em;text-transform:uppercase}.wish-card-message{min-height:96px;display:grid;place-items:center;margin:0;color:#634b42;font:600 clamp(16px,4vw,19px)/1.8 Quicksand,sans-serif}.wish-card-signoff{margin:14px 0 0;color:#b58a55;font-size:14px;letter-spacing:.18em}.wish-card-signoff span{display:block;margin-top:7px;color:#8b2639;font:400 30px/1 Great Vibes,cursive;letter-spacing:0}@media(max-width:600px){.wish-card-backdrop{padding:14px}.wish-card{width:min(420px,96vw);padding:7px}.wish-card-inner{min-height:310px;padding:42px 20px 22px}.wish-card-close{top:12px;right:12px}.wish-card-message{font-size:15px}}
 </style>
 </head>
 <body class="intro">
@@ -160,6 +161,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
   </div>
 </div>
 
+<div class="wish-card-backdrop" id="wishCardBackdrop" hidden><section class="wish-card" role="dialog" aria-modal="true" aria-labelledby="wishCardTitle" aria-describedby="wishCardMessage"><button class="wish-card-close" id="wishCardClose" type="button" aria-label="Close Christmas wish">×</button><div class="wish-card-inner"><span class="wish-card-spark" aria-hidden="true">✦</span><p class="wish-card-kicker" id="wishCardTitle">A little Christmas wish</p><p class="wish-card-message" id="wishCardMessage"></p><div class="wish-card-signoff">❄ &nbsp; ✧ &nbsp; ❄<br><span>Vivi</span></div></div></section></div>
 <canvas id="c" aria-label="Particle Christmas tree"></canvas>
 <div class="top">
   <h1>Happy Christmas</h1>
@@ -254,12 +256,13 @@ const bar=document.getElementById('bar');
 bar.innerHTML=STAGES.map((s,i)=>`<button class="chip" id="st${i}" data-i="${i}"><span class="g">${s[0]}</span>${s[1]}</button>`).join('')+`<button class="chip play" id="play">Again</button>`;
 // ===== 手勢控制：每一段要等上一段長完，才能觸發下一段 =====
 const started=[null,null,null,null,null];          // 每一段開始的時間
+let wasFinished=false;
 const NEXT_HINT=['make a fist ✊ to grow the trunk','open your hand 🖐 to grow the branches','point one finger up ☝️ to wrap the lights','make a peace sign ✌️ to hang ornaments & gifts','wave your open hand 👋 to light the star & let it snow'];
 const hint=document.getElementById('hint');
 function trigger(i){const now=performance.now()/1000;if(started[i]!==null)return;
  if(i>0&&(started[i-1]===null||now-started[i-1]<DUR[i-1]))return;   // 上一段還沒長完
  started[i]=now;bursts.push({t:now,i});if(i===4)window.xmasMusic?.swell()}
-function resetTree(){started.fill(null);bursts.length=0;document.body.classList.remove('celebration')}
+function resetTree(){started.fill(null);bursts.length=0;wasFinished=false;document.body.classList.remove('celebration');window.dispatchEvent(new Event('xmas:tree-reset'))}
 const bursts=[];   // 每段開始時的閃光爆發
 const BURST_Y=[.08,.5,.55,.35,1.0],BURST_C=['#fff0c2','#e7edf7','#ffe6a8','#dce5f2','#fff8df'];
 const burstP=[...Array(46)].map(()=>({a:R()*TAU,v:.5+R()*.8,s:.6+R()*.8}));
@@ -804,7 +807,7 @@ function bow(style,x,y,s,colr){
   dot(BURST_C[B.i],X,Y,180*u*(.4+e),.5*(1-l));
   for(const q of burstP){const d=e*q.v*95*u;dot(q.s>1?'#ffffff':BURST_C[B.i],X+Math.cos(q.a)*d,Y+Math.sin(q.a)*d*.8,7*u*q.s,(1-l)*.9)}}
  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
- const nx=started.findIndex(s=>s===null);const finished=nx<0&&P[4]>=1;document.body.classList.toggle('celebration',finished);setHint(nx<0?'':(nx>0&&P[nx-1]<1?'Growing…':'Next: '+NEXT_HINT[nx]));
+ const nx=started.findIndex(s=>s===null);const finished=nx<0&&P[4]>=1;if(finished&&!wasFinished)window.dispatchEvent(new Event('xmas:tree-complete'));wasFinished=finished;document.body.classList.toggle('celebration',finished);setHint(nx<0?'':(nx>0&&P[nx-1]<1?'Growing…':'Next: '+NEXT_HINT[nx]));
  const cur=P.findIndex(v=>v<1);STAGES.forEach((s,i)=>{const b=document.getElementById('st'+i);b.classList.toggle('on',(cur<0?i===5:i===cur&&P[i]>0));b.classList.toggle('done',P[i]>=1&&!(cur<0&&i===5))});
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
@@ -909,5 +912,20 @@ function loop(){const now=performance.now();
 })();
 </script>
 
+<script>
+(()=>{
+ const backdrop=document.getElementById('wishCardBackdrop');
+ const message=document.getElementById('wishCardMessage');
+ const closeButton=document.getElementById('wishCardClose');
+ const wishes=['Wishing you a peaceful Christmas and a happy New Year.','Hope your Christmas is warm, bright, and full of joy.','Sending you warm wishes this Christmas.','Wishing you a lovely Christmas and all the best.','May your holidays be peaceful and bright.'];
+ let showTimer=0,hideTimer=0;
+ const closeCard=()=>{if(!backdrop||backdrop.hidden)return;backdrop.classList.remove('visible');window.clearTimeout(hideTimer);hideTimer=window.setTimeout(()=>{backdrop.hidden=true},450)};
+ window.addEventListener('xmas:tree-complete',()=>{window.clearTimeout(showTimer);showTimer=window.setTimeout(()=>{if(!backdrop||!document.body.classList.contains('celebration'))return;if(message)message.textContent=wishes[Math.floor(Math.random()*wishes.length)];backdrop.hidden=false;requestAnimationFrame(()=>backdrop.classList.add('visible'));closeButton?.focus()},1500)});
+ window.addEventListener('xmas:tree-reset',()=>{window.clearTimeout(showTimer);window.clearTimeout(hideTimer);if(backdrop){backdrop.classList.remove('visible');backdrop.hidden=true}});
+ closeButton?.addEventListener('click',closeCard);
+ backdrop?.addEventListener('click',event=>{if(event.target===backdrop)closeCard()});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&backdrop&&!backdrop.hidden)closeCard()});
+})();
+</script>
 </body>
 </html>
