@@ -100,7 +100,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 .letter-intro.opening .letter-hint{opacity:0}
 .letter-intro.show-letter .letter-wrap{width:min(560px,92vw)}
 .letter-intro.show-letter .letter-envelope,.letter-intro.show-letter .letter-hint{display:none}
-.letter-content{display:none;width:100%;max-height:min(84vh,820px);overflow:auto;margin:0 auto;padding:clamp(22px,4vw,38px);border:1px solid rgba(242,205,130,.72);border-radius:10px;background:linear-gradient(145deg,#fff9ed,#eadcc4);color:#492331;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.55);opacity:0;transform:translateY(22px) scale(.97)}
+.letter-content{display:none;width:100%;max-height:min(84vh,820px);overflow:auto;margin:0 auto;padding:clamp(22px,4vw,38px) clamp(22px,4vw,38px) clamp(12px,2.4vw,24px);border:1px solid rgba(242,205,130,.72);border-radius:10px;background:linear-gradient(145deg,#fff9ed,#eadcc4);color:#492331;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.55);opacity:0;transform:translateY(22px) scale(.97)}
 .letter-intro.show-letter .letter-content{display:block;animation:letterCardIn .75s cubic-bezier(.2,.75,.2,1) forwards}
 @keyframes letterCardIn{to{opacity:1;transform:translateY(0) scale(1)}}
 .letter-content .letter-kicker{margin:0 0 8px;color:#9a744d;font-size:10px}
@@ -113,13 +113,13 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 .letter-guide div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 5px;border:1px solid rgba(139,38,57,.16);border-radius:8px;background:rgba(255,255,255,.48)}
 .letter-guide b{font-size:27px;line-height:1.2}
 .letter-guide span{font:700 12px/1.5 'Quicksand',sans-serif;color:#60483e}
-.letter-start{margin-top:12px;padding:12px 24px;border:1px solid #9b6c3b;border-radius:999px;background:linear-gradient(135deg,#a82d43,#6f172a);color:#fff6e7;font:700 14px 'Noto Sans TC',sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(105,25,42,.2)}
+.letter-start{margin-top:24px;padding:12px 24px;border:1px solid #9b6c3b;border-radius:999px;background:linear-gradient(135deg,#a82d43,#6f172a);color:#fff6e7;font:700 14px 'Noto Sans TC',sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(105,25,42,.2)}
 .letter-start span{padding-left:8px;color:#ffe6a8}
 .letter-foot{margin:11px 0 0}
 #startBox{display:none}
 @media(max-width:600px){
  .letter-wrap{width:min(340px,92vw)}.letter-kicker{margin-bottom:17px}
- .letter-content{max-height:88vh;padding:22px 16px}
+ .letter-content{max-height:88vh;padding:22px 16px 12px}
  .letter-greeting{font-size:13px;line-height:1.8;margin:10px auto 13px}
  .letter-guide{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  .letter-guide div{flex-direction:row;justify-content:flex-start;text-align:left;padding:8px 10px}
