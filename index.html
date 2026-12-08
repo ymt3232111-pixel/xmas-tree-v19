@@ -78,7 +78,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 .letter-intro::before{top:18%;left:19%}.letter-intro::after{right:17%;bottom:21%;animation-delay:1.2s}
 @keyframes letterTwinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
 .letter-wrap{width:min(390px,88vw);text-align:center;transform:translateY(8px);transition:transform .8s ease}
-.letter-kicker{margin:0 0 25px;color:#e8d7b2;font:500 14px/1.4 'Zen Maru Gothic',sans-serif;letter-spacing:.32em;text-transform:uppercase}
+.letter-kicker{margin:0 0 25px;color:#e8d7b2;font:500 11px/1.4 'Zen Maru Gothic',sans-serif;letter-spacing:.32em;text-transform:uppercase}
 .letter-envelope{position:relative;width:100%;aspect-ratio:1.62/1;margin:auto;border:1px solid rgba(242,205,130,.75);border-radius:5px;background:linear-gradient(145deg,#9d2638,#671526 68%,#4b1020);box-shadow:0 24px 70px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.18);cursor:pointer;perspective:900px;outline:none}
 .letter-envelope:focus-visible{outline:2px solid #ffe6a8;outline-offset:7px}
 .letter-envelope::before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,224,169,.28);pointer-events:none}
@@ -89,7 +89,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 .letter-paper small{font:600 9px 'Zen Maru Gothic',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a27b50}
 .letter-paper strong{font:400 clamp(27px,7vw,39px)/1.1 'Great Vibes',cursive}
 .letter-seal{position:absolute;z-index:4;left:50%;top:58%;width:52px;height:52px;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #f7d98f;background:radial-gradient(circle at 35% 28%,#e8bd72,#9d642f 70%);color:#fff1ce;font:22px Georgia,serif;box-shadow:0 3px 12px #25091288;transition:opacity .35s,transform .5s}
-.letter-hint{margin:22px 0 0;color:#e9dfcc;font:500 16px 'Zen Maru Gothic',sans-serif;letter-spacing:.06em;opacity:.82}
+.letter-hint{margin:22px 0 0;color:#e9dfcc;font:500 13px 'Zen Maru Gothic',sans-serif;letter-spacing:.06em;opacity:.82}
 .letter-intro.opening .letter-flap{transform:rotateX(180deg)}
 .letter-intro.opening .letter-paper{transform:translateY(-52%)}
 .letter-intro.opening .letter-seal{opacity:0;transform:translate(-50%,-50%) scale(.65)}
@@ -135,6 +135,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 .wish-card-reopen:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @font-face{font-family:'Zen Maru Gothic';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/zenmarugothic/v20/o-0XIpIxzW5b-RxT-6A8jWAtCp-cGWtyO5Cb.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Zen Maru Gothic';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/zenmarugothic/v20/o-0XIpIxzW5b-RxT-6A8jWAtCp-cUW1yO5Cb.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@media(max-width:600px){.letter-content .letter-kicker{font-size:11px}.letter-greeting{font-size:15px}.letter-content h3{font-size:19px}.letter-guide span{font-size:14px}.letter-start{font-size:16px}}
 </style>
 </head>
 <body class="intro">
