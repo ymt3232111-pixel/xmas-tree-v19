@@ -78,7 +78,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 .letter-intro::before{top:18%;left:19%}.letter-intro::after{right:17%;bottom:21%;animation-delay:1.2s}
 @keyframes letterTwinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
 .letter-wrap{width:min(390px,88vw);text-align:center;transform:translateY(8px);transition:transform .8s ease}
-.letter-kicker{margin:0 0 25px;color:#e8d7b2;font:500 11px/1.4 'Zen Maru Gothic',sans-serif;letter-spacing:.32em;text-transform:uppercase}
+.letter-kicker{margin:0 0 25px;color:#e8d7b2;font:500 14px/1.4 'Zen Maru Gothic',sans-serif;letter-spacing:.32em;text-transform:uppercase}
 .letter-envelope{position:relative;width:100%;aspect-ratio:1.62/1;margin:auto;border:1px solid rgba(242,205,130,.75);border-radius:5px;background:linear-gradient(145deg,#9d2638,#671526 68%,#4b1020);box-shadow:0 24px 70px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.18);cursor:pointer;perspective:900px;outline:none}
 .letter-envelope:focus-visible{outline:2px solid #ffe6a8;outline-offset:7px}
 .letter-envelope::before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,224,169,.28);pointer-events:none}
@@ -89,7 +89,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 .letter-paper small{font:600 9px 'Zen Maru Gothic',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a27b50}
 .letter-paper strong{font:400 clamp(27px,7vw,39px)/1.1 'Great Vibes',cursive}
 .letter-seal{position:absolute;z-index:4;left:50%;top:58%;width:52px;height:52px;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #f7d98f;background:radial-gradient(circle at 35% 28%,#e8bd72,#9d642f 70%);color:#fff1ce;font:22px Georgia,serif;box-shadow:0 3px 12px #25091288;transition:opacity .35s,transform .5s}
-.letter-hint{margin:22px 0 0;color:#e9dfcc;font:500 13px 'Zen Maru Gothic',sans-serif;letter-spacing:.06em;opacity:.82}
+.letter-hint{margin:22px 0 0;color:#e9dfcc;font:500 16px 'Zen Maru Gothic',sans-serif;letter-spacing:.06em;opacity:.82}
 .letter-intro.opening .letter-flap{transform:rotateX(180deg)}
 .letter-intro.opening .letter-paper{transform:translateY(-52%)}
 .letter-intro.opening .letter-seal{opacity:0;transform:translate(-50%,-50%) scale(.65)}
@@ -253,7 +253,7 @@ const GIFT_DRAW_ORDER=(()=>{
  return ordered;
 })();
 // stockings hang on the front edges of the tiers
-const SOCKS=[[-.95,1,.5,'#e8edf5'],[.85,2,.2,'#e8edf5'],[-.8,3,.65,'#fff4dc'],[.7,4,.35,'#e8edf5'],[-.45,5,.8,'#fff4dc']];
+const SOCKS=[[-.95,1,.5,'#7fa9e0'],[.85,2,.2,'#f3f6fb'],[-.8,3,.65,'#f3f6fb'],[.7,4,.35,'#7fa9e0'],[-.45,5,.8,'#7fa9e0']];
 // star: particles along a 5-point outline and inside, in screen space
 for(let i=0;i<2200;i++){const k=(R()*10)|0;const ang=a=>-Math.PI/2+a*Math.PI/5;const r1=k%2?.42:1,r2=(k+1)%2?.42:1;const t=R();let x=Math.cos(ang(k))*r1*(1-t)+Math.cos(ang(k+1))*r2*t,y=Math.sin(ang(k))*r1*(1-t)+Math.sin(ang(k+1))*r2*t;const inner=R()<.72;if(inner){const m=R();x*=m;y*=m}star.push({x,y,ph:R()*6.28,c:R()<.58?'#ffffff':R()<.9?'#cfe7ff':'#e9f4ff',s:inner?.6:.8+R()*.5})}
 for(let i=0;i<110;i++)star.push({ray:1,a:R()*TAU,sp:.4+R()*.6,ph:R(),c:'#dceeff',s:.55+R()*.55});
@@ -485,8 +485,8 @@ function sock(X,Y,sz,col,sw,fl=1,kind=0){
 
  // 不透明、厚實的紅色絨布襪身
  const body=cx.createLinearGradient(-5,1,10,21);
- body.addColorStop(0,'#ffffff');body.addColorStop(.28,'#dce4ef');
- body.addColorStop(.68,'#b7c3d4');body.addColorStop(1,'#7f8da4');
+ body.addColorStop(0,shade(col,1.35));body.addColorStop(.28,shade(col,1.0));
+ body.addColorStop(.68,shade(col,.84));body.addColorStop(1,shade(col,.62));
  cx.fillStyle=body;cx.globalAlpha=1;cx.shadowColor='rgba(0,0,0,.2)';cx.shadowBlur=1.4;cx.shadowOffsetY=.7;
  cx.fill(SOCKP);cx.shadowBlur=0;cx.shadowOffsetY=0;
 
@@ -495,7 +495,7 @@ function sock(X,Y,sz,col,sw,fl=1,kind=0){
  for(let row=3.5;row<21;row+=1.65){
   for(let x=-4.5;x<11;x+=1.55){
    const offset=((Math.floor(row*2)%2)*.72);
-   cx.strokeStyle='rgba(75,8,24,.22)';cx.lineWidth=.42;
+   cx.strokeStyle='rgba(20,40,80,.16)';cx.lineWidth=.42;
    cx.beginPath();cx.moveTo(x+offset,row);cx.lineTo(x+.48+offset,row+.58);cx.lineTo(x+.96+offset,row);cx.stroke();
    cx.strokeStyle='rgba(255,210,215,.18)';cx.lineWidth=.34;
    cx.beginPath();cx.moveTo(x+.48+offset,row+.58);cx.lineTo(x+.96+offset,row);cx.stroke();
